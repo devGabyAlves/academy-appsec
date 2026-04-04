@@ -1,0 +1,7 @@
+aisvs:
+  level: L2
+  fail_on: high
+  enforce_merge: true
+  scanners:
+    sast: true
+    secrets: true
