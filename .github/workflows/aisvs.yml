@@ -1,0 +1,26 @@
+name: AISVS Security Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  aisvs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run AISVS PR Security Bot
+        uses: gabriellyalves/pr-secure-check-aisvs@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          config_path: .aisvs.yml
+          post_comment: "true"
+          fail_pipeline: "true"
