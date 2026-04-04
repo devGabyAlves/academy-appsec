@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run AISVS PR Security Bot
-        uses: gabriellyalves/pr-secure-check-aisvs@v1
+        uses: devGabyAlves/pr-secure-check-aisvs@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           config_path: .aisvs.yml
